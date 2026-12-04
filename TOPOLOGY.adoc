@@ -41,6 +41,14 @@
                         └─────────────────────────────────────────┘
 ....
 
+=== Repository Layout
+
+* `src/` contains the Julia models and analysis code.
+* `ext/` contains optional Julia package extensions.
+* `data/` contains model inputs and reference data.
+* `test/` and `tests/` contain test assets.
+* `examples/` contains worked examples, and `docs/` contains project documentation.
+
 === Completion Dashboard
 
 ....
