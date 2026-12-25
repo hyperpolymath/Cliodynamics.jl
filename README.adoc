@@ -18,7 +18,7 @@ image:https://img.shields.io/badge/Project-Topology-9558B2[Topology,link=TOPOLOG
 image:https://img.shields.io/badge/Completion-100%25-green[100%,link=TOPOLOGY.md]
 image:https://img.shields.io/badge/license-PMPL–1.0–or–later-blue.svg[License,link=LICENSE]
 image:https://img.shields.io/badge/julia-1.10+-purple.svg[Julia,link=https://julialang.org]
-image:https://img.shields.io/badge/version-1.0.0-green.svg[Version]
+image:https://img.shields.io/badge/version-1.0.1-green.svg[Version]
 
 A Julia library for mathematical modeling and statistical analysis of
 historical dynamics.

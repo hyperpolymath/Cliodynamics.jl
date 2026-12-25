@@ -1,7 +1,7 @@
 name = "Cliodynamics"
 uuid = "8d2f3e70-4c6b-5e9c-a3d1-2f8e9c0b1d2e"
 authors = ["Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>"]
-version = "1.0.0"
+version = "1.0.1"
 license = "MPL-2.0"
 
 [deps]
