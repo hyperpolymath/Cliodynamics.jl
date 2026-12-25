@@ -25,6 +25,7 @@ CliodynamicsTuringExt = ["Turing", "Distributions", "MCMCChains"]
 julia = "1.10"
 DifferentialEquations = "7"
 Statistics = "1"
+LinearAlgebra = "1"
 Optim = "1"
 DataFrames = "1"
 RecipesBase = "1"
