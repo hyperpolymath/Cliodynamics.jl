@@ -18,7 +18,7 @@ theory = "Peter Turchin's cliodynamic theories: demographic-structural theory, e
 
 [architecture]
 design-decision = "ADR-002: single-file core (src/Cliodynamics.jl); optional features via Julia package extensions"
-ode-backend = "DifferentialEquations.jl 7"
+ode-backend = "OrdinaryDiffEqTsit5.jl 1, 2 (DifferentialEquations.jl family)"
 bayesian-backend = "Turing.jl 0.30–0.35 (weak dependency, extension)"
 data-backend = "DataFrames.jl 1"
 optimization = "Optim.jl 1 (parameter estimation)"
