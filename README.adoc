@@ -2,8 +2,10 @@ https://github.com/sponsors/hyperpolymath[image:https://img.shields.io/badge/Spo
 
 // SPDX-License-Identifier: CC-BY-SA-4.0
 
-= Cliodynamics.jl :toc: macro :toclevels: 2 :url-repo:
-https://github.com/hyperpolymath/Cliodynamics.jl
+= Cliodynamics.jl
+:toc: macro
+:toclevels: 2
+:url-repo: https://github.com/hyperpolymath/Cliodynamics.jl
 
 image:https://img.shields.io/badge/OpenSSF-Best_Practices-green?logo=opensourcesecurity[OpenSSF
 Best
@@ -134,119 +136,122 @@ when `+using Plots+`):
 
 == Installation
 
-== [source,julia]
-
-using Pkg Pkg.add("`Cliodynamics`") —-
+[source,julia]
+----
+using Pkg
+Pkg.add("Cliodynamics")
+----
 
 == Quick Start
 
-== [source,julia]
+[source,julia]
+----
+using Cliodynamics
+using DataFrames
 
-using Cliodynamics using DataFrames
+# 1. Model Malthusian population dynamics
+params = MalthusianParams(r=0.02, K=1000.0, N0=100.0)
+sol = malthusian_model(params, tspan=(0.0, 200.0))
+println("Population at t=200: ", round(sol(200.0)[1], digits=1))
 
-== 1. Model Malthusian population dynamics
+# 2. Calculate elite overproduction index
+data = DataFrame(
+    year = 1800:1900,
+    population = collect(100_000:1000:200_000),
+    elites = [1000 + 10*i + 5*i^1.5 for i in 0:100]
+)
+eoi = elite_overproduction_index(data)
+println("Final EOI: ", round(eoi.eoi[end], digits=3))
 
-params = MalthusianParams(r=0.02, K=1000.0, N0=100.0) sol =
-malthusian_model(params, tspan=(0.0, 200.0)) println("`Population at
-t=200:`", round(sol(200.0)[1], digits=1))
+# 3. Calculate Political Stress Indicator
+stress_data = DataFrame(
+    year = 1800:1900,
+    real_wages = 100.0 .- collect(0:100).^1.2 ./ 10,
+    elite_ratio = 0.01 .+ collect(0:100) ./ 5000,
+    state_revenue = 1000.0 .- collect(0:100).^1.5 ./ 5
+)
+psi = political_stress_indicator(stress_data)
+println("PSI at 1900: ", round(psi.psi[end], digits=3))
 
-== 2. Calculate elite overproduction index
-
-data = DataFrame( year = 1800:1900, population =
-collect(100_000:1000:200_000), elites = [1000 + 10__i + 5__i^1.5 for i
-in 0:100] ) eoi = elite_overproduction_index(data) println("`Final
-EOI:`", round(eoi.eoi[end], digits=3))
-
-== 3. Calculate Political Stress Indicator
-
-stress_data = DataFrame( year = 1800:1900, real_wages = 100.0 .-
-collect(0:100).^1.2 ./ 10, elite_ratio = 0.01 .+ collect(0:100) ./ 5000,
-state_revenue = 1000.0 .- collect(0:100).^1.5 ./ 5 ) psi =
-political_stress_indicator(stress_data) println("`PSI at 1900:`",
-round(psi.psi[end], digits=3))
-
-== 4. Detect secular cycles
-
-timeseries = 100.0 .+ 50.0 .* sin.(2π .* (1:300) ./ 100) .+ 2 .*
-randn(300) analysis = secular_cycle_analysis(Float64.(timeseries),
-window=30) println("`Estimated cycle period: $(analysis.period) years`")
-—-
+# 4. Detect secular cycles
+timeseries = 100.0 .+ 50.0 .* sin.(2π .* (1:300) ./ 100) .+ 2 .* randn(300)
+analysis = secular_cycle_analysis(Float64.(timeseries), window=30)
+println("Estimated cycle period: $(analysis.period) years")
+----
 
 == Demographic-Structural Theory Example
 
-Model a complete secular cycle with coupled population, elite, and state
-dynamics:
+Model a complete secular cycle with coupled population, elite, and state dynamics:
 
-=== [source,julia]
-
+[source,julia]
+----
 using Cliodynamics
 
-params = DemographicStructuralParams( r=0.015, # Population growth rate
-(1.5% per year) K=1000.0, # Carrying capacity w=2.0, # Elite wage
-premium δ=0.03, # Elite death/retirement rate ε=0.001, # Elite
-production rate N0=500.0, # Initial population (50% of capacity)
-E0=10.0, # Initial elite population S0=100.0 # Initial state fiscal
-capacity )
+params = DemographicStructuralParams(
+    r=0.015,      # Population growth rate (1.5% per year)
+    K=1000.0,     # Carrying capacity
+    w=2.0,        # Elite wage premium
+    δ=0.03,       # Elite death/retirement rate
+    ε=0.001,      # Elite production rate
+    N0=500.0,     # Initial population (50% of capacity)
+    E0=10.0,      # Initial elite population
+    S0=100.0      # Initial state fiscal capacity
+)
 
 sol = demographic_structural_model(params, tspan=(0.0, 300.0))
 
-== Extract state at key timepoints
-
-for t in [0.0, 100.0, 200.0, 300.0] state = sol(t)
-println("`t=latexmath:[t: N=](round(state[1],digits=1)),
-E=latexmath:[(round(state[2],digits=1)), S=](round(state[3],digits=1))`")
-end —-
+# Extract state at key timepoints
+for t in [0.0, 100.0, 200.0, 300.0]
+    state = sol(t)
+    println("t=$t: N=$(round(state[1],digits=1)), E=$(round(state[2],digits=1)), S=$(round(state[3],digits=1))")
+end
+----
 
 == Seshat Data Integration (v0.2.0)
 
 Analyze historical data from the Seshat Global History Databank:
 
-=== [source,julia]
+[source,julia]
+----
+using Cliodynamics
+using DataFrames
 
-using Cliodynamics using DataFrames
+# Load Seshat-format CSV data
+raw = load_seshat_csv(joinpath(pkgdir(Cliodynamics), "data", "seshat_sample.csv"))
 
-== Load Seshat-format CSV data
+# Prepare Roman Empire data
+roman = prepare_seshat_data(raw, polity="RomPrinworlds")
 
-raw = load_seshat_csv("`data/seshat_sample.csv`")
+# Compute elite overproduction across Roman periods
+roman_all = prepare_seshat_data(raw)
+roman_all = filter(row -> occursin("Rom", string(row.polity)), roman_all)
+sort!(roman_all, :year)
+eoi = elite_overproduction_index(roman_all)
 
-== Prepare Roman Empire data
-
-roman = prepare_seshat_data(raw, polity="`RomPrinworlds`")
-
-== Compute elite overproduction across Roman periods
-
-roman_all = prepare_seshat_data(raw) roman_all = filter(row ->
-occursin("`Rom`", string(row.polity)), roman_all) sort!(roman_all,
-:year) eoi = elite_overproduction_index(roman_all)
-
-== Fit Malthusian model to English population growth
-
-english = filter(row -> occursin("`Eng`", string(row.polity)),
-prepare_seshat_data(raw)) sort!(english, :year) fit =
-fit_malthusian(Float64.(english.year), Float64.(english.population),
-r_init=0.005, K_init=2_000_000.0) println("`Fitted
-r=latexmath:[(round(fit.params.r, digits=6)), K=](round(fit.params.K,
-digits=0))`") —-
+# Fit Malthusian model to English population growth
+english = filter(row -> occursin("Eng", string(row.polity)), prepare_seshat_data(raw))
+sort!(english, :year)
+fit = fit_malthusian(Float64.(english.year), Float64.(english.population),
+                     r_init=0.005, K_init=2_000_000.0)
+println("Fitted r=$(round(fit.params.r, digits=6)), K=$(round(fit.params.K, digits=0))")
+----
 
 == Model Fitting & Parameter Estimation (v0.2.0)
 
-=== [source,julia]
-
+[source,julia]
+----
 using Cliodynamics
 
-== Fit Malthusian model to observed data
+# Fit Malthusian model to observed data
+years = collect(0.0:10.0:100.0)
+population = [50.0 * exp(0.03 * t) / (1 + 50.0/500.0*(exp(0.03*t)-1)) for t in years]
+result = fit_malthusian(years, population, r_init=0.01, K_init=600.0)
 
-years = collect(0.0:10.0:100.0) population = [50.0 * exp(0.03 * t) / (1
-+ 50.0/500.0__(exp(0.03__t)-1)) for t in years] result =
-fit_malthusian(years, population, r_init=0.01, K_init=600.0)
-
-== Generic parameter estimation with bootstrap confidence intervals
-
-model_fn(p, t) = p[1] .* exp.(p[2] .* (t .- t[1])) est =
-estimate_parameters(model_fn, population, years, [50.0, 0.02],
-n_bootstrap=200) println("`r =
-latexmath:[(round(est.params[2], digits=5))  95% CI: [](round(est.ci_lower[2],
-digits=5)), $(round(est.ci_upper[2], digits=5))]`") —-
+# Generic parameter estimation with bootstrap confidence intervals
+model_fn(p, t) = p[1] .* exp.(p[2] .* (t .- t[1]))
+est = estimate_parameters(model_fn, population, years, [50.0, 0.02], n_bootstrap=200)
+println("r = $(round(est.params[2], digits=5))  95% CI: [$(round(est.ci_lower[2], digits=5)), $(round(est.ci_upper[2], digits=5))]")
+----
 
 == Key Concepts
 
@@ -254,29 +259,25 @@ digits=5)), $(round(est.ci_upper[2], digits=5))]`") —-
 
 Population grows until constrained by resources (carrying capacity K):
 
-[cols="",]
-|===
-|dN/dt = r__N__(1 - N/K)
-|===
+----
+dN/dt = r*N*(1 - N/K)
+----
 
 === Elite Overproduction
 
-When elite aspirants exceed available positions, intra-elite competition
-intensifies, destabilizing the political system:
+When elite aspirants exceed available positions, intra-elite competition intensifies, destabilizing the political system:
 
-[cols="",]
-|===
-|EOI = (E/N) / (E/N)_baseline - 1
-|===
+----
+EOI = (E/N) / (E/N)_baseline - 1
+----
 
 === Political Stress Indicator
 
 Composite index combining three destabilizing forces:
 
-[cols="",]
-|===
-|PSI = 0.4__MMP + 0.4__EMP + 0.2*SFD
-|===
+----
+PSI = 0.4*MMP + 0.4*EMP + 0.2*SFD
+----
 
 where:
 
@@ -288,11 +289,10 @@ where:
 
 Long-term oscillations (150-300 years) with four phases:
 
-[arabic]
-. _Expansion_: Low pressure, state strengthening, prosperity
-. _Stagflation_: Rising pressure, elite overproduction begins
-. _Crisis_: Political instability, state breakdown, conflict
-. _Depression/Intercycle_: Population decline, elite winnowing, recovery
+1. *Expansion*: Low pressure, state strengthening, prosperity
+2. *Stagflation*: Rising pressure, elite overproduction begins
+3. *Crisis*: Political instability, state breakdown, conflict
+4. *Depression/Intercycle*: Population decline, elite winnowing, recovery
 
 == References
 
@@ -324,19 +324,27 @@ variation in human social organization.`" _PNAS_, 115(2), E144-E151.
 
 If you use this package in research, please cite:
 
-=== [source,bibtex]
-
-@software\{cliodynamics_jl, author = \{Jewell, Jonathan D.A.}, title =
-\{Cliodynamics.jl: Mathematical Modeling of Historical Dynamics}, year =
-\{2026}, url = \{https://github.com/hyperpolymath/Cliodynamics.jl} } —-
+[source,bibtex]
+----
+@software{cliodynamics_jl,
+  author = {Jewell, Jonathan D.A.},
+  title = {Cliodynamics.jl: Mathematical Modeling of Historical Dynamics},
+  year = {2026},
+  url = {https://github.com/hyperpolymath/Cliodynamics.jl}
+}
+----
 
 And cite the foundational work:
 
-=== [source,bibtex]
-
-@book\{turchin2003historical, author = \{Turchin, Peter}, title =
-\{Historical Dynamics: Why States Rise and Fall}, year = \{2003},
-publisher = \{Princeton University Press} } —-
+[source,bibtex]
+----
+@book{turchin2003historical,
+  author = {Turchin, Peter},
+  title = {Historical Dynamics: Why States Rise and Fall},
+  year = {2003},
+  publisher = {Princeton University Press}
+}
+----
 
 == Related Projects
 
