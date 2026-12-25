@@ -67,7 +67,7 @@ cycle_analysis = secular_cycle_analysis(timeseries, window=50)
 """
 module Cliodynamics
 
-using DifferentialEquations
+using OrdinaryDiffEqTsit5
 using Statistics
 using LinearAlgebra
 using Optim
