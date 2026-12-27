@@ -1,30 +1,27 @@
-== Data Integration
+# Data Integration
 
-=== Seshat Global History Databank
+## Seshat Global History Databank
 
 https://seshatdatabank.info/[Seshat] is a large-scale, systematic
 database of historical and archaeological data covering hundreds of
 polities across millennia. Cliodynamics.jl provides functions to load
 and prepare Seshat-format data for analysis.
 
-==== Loading Data
+### Loading Data
 
-[source,@docs]
-----
+```@docs
 load_seshat_csv
-----
+```
 
-==== Preparing Data
+### Preparing Data
 
-[source,@docs]
-----
+```@docs
 prepare_seshat_data
-----
+```
 
-==== Example Pipeline
+### Example Pipeline
 
-[source,julia]
-----
+```julia
 using Cliodynamics
 using DataFrames
 
@@ -44,9 +41,9 @@ english = filter(row -> occursin("Eng", string(row.polity)), prepare_seshat_data
 sort!(english, :year)
 fit = fit_malthusian(Float64.(english.year), Float64.(english.population),
                      r_init=0.005, K_init=2_000_000.0)
-----
+```
 
-=== Data Format
+## Data Format
 
 Seshat CSV files support: - Comment lines starting with `+#+` - Standard
 header row with column names - Automatic numeric type detection

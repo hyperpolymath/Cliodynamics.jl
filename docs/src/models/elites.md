@@ -1,31 +1,28 @@
-== Elite Dynamics
+# Elite Dynamics
 
-=== Elite Overproduction Index
+## Elite Overproduction Index
 
 The EOI measures when the supply of elite aspirants exceeds available
 elite positions:
 
-[source,math]
-----
+```math
 \text{EOI} = \frac{E/N}{(E/N)_{\text{baseline}}} - 1
-----
+```
 
 Positive values indicate overproduction — more elite aspirants than the
 system can absorb, leading to intra-elite competition and political
 instability.
 
-[source,@docs]
-----
+```@docs
 elite_overproduction_index
-----
+```
 
-=== Instability Events
+## Instability Events
 
 Extract discrete instability events from continuous indicator time
 series:
 
-[source,@docs]
-----
+```@docs
 InstabilityEvent
 instability_events
-----
+```

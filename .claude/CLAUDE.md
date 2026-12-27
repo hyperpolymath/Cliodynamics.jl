@@ -77,7 +77,7 @@ The core implementation is in `src/Cliodynamics.jl`. Optional features use Julia
 
 ### Core (required)
 - Julia 1.10+
-- DifferentialEquations.jl 7 — ODE solvers
+- OrdinaryDiffEqTsit5.jl 1, 2 — ODE solver (DifferentialEquations.jl family)
 - DataFrames.jl 1 — tabular data
 - Optim.jl 1 — parameter estimation
 - LinearAlgebra, Statistics (stdlib)
