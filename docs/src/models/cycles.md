@@ -1,6 +1,6 @@
-== Secular Cycles
+# Secular Cycles
 
-=== Overview
+## Overview
 
 Secular cycles are long-term oscillations (150-300 years) identified by
 Turchin and Nefedov in agrarian societies. Each cycle passes through
@@ -12,22 +12,20 @@ four phases:
 . *Crisis*: Political instability, state breakdown, conflict
 . *Depression/Intercycle*: Population decline, elite winnowing, recovery
 
-=== Cycle Analysis
+## Cycle Analysis
 
 Detect secular cycles in time series data using trend-cycle
 decomposition:
 
-[source,@docs]
-----
+```@docs
 secular_cycle_analysis
-----
+```
 
-=== Phase Detection
+## Phase Detection
 
 Classify each time point into one of the four secular cycle phases:
 
-[source,@docs]
-----
+```@docs
 SecularCyclePhase
 detect_cycle_phases
-----
+```
