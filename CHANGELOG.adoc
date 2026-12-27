@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Changelog
+
+== 1.0.1
+
+* Depends on `OrdinaryDiffEqTsit5` instead of the much larger `DifferentialEquations`. Model results and the solution type are unchanged.
+* Fixed the README examples, which could not be copied and run.
