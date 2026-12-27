@@ -28,4 +28,4 @@ permissions:
 
 jobs:
   proven:
-    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/proven.yml@__PROVEN_SHA__ # __PROVEN_TAG__
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/proven.yml@e1c5df1cc0092a7486ecc5eb3114de867b7281ec # proven-cicd main pin, 27/12/2026

@@ -1,8 +1,8 @@
-== Cliodynamics.jl
+# Cliodynamics.jl
 
 _Mathematical modeling and statistical analysis of historical dynamics._
 
-=== What is Cliodynamics?
+## What is Cliodynamics?
 
 Cliodynamics is the scientific study of historical dynamics — applying
 mathematical models and quantitative methods to understand long-term
@@ -12,31 +12,29 @@ elite dynamics, and political instability.
 This package implements frameworks from Peter Turchin’s cliodynamics
 research program, providing Julia tools for:
 
-* *Population dynamics* — Malthusian models, demographic-structural
+- **Population dynamics** — Malthusian models, demographic-structural
 theory
-* *Elite dynamics* — Overproduction indices, intra-elite competition
-* *Political instability* — Stress indicators, conflict intensity,
+- **Elite dynamics** — Overproduction indices, intra-elite competition
+- **Political instability** — Stress indicators, conflict intensity,
 instability probability
-* *Secular cycles* — 150-300 year oscillation detection and phase
+- **Secular cycles** — 150-300 year oscillation detection and phase
 classification
-* *State formation* — Capacity models, collective action problems
-* *Spatial models* — Multi-region interaction, instability diffusion
-* *Model fitting* — Parameter estimation with bootstrap confidence
+- **State formation** — Capacity models, collective action problems
+- **Spatial models** — Multi-region interaction, instability diffusion
+- **Model fitting** — Parameter estimation with bootstrap confidence
 intervals
-* *Data integration* — Seshat Global History Databank support
+- **Data integration** — Seshat Global History Databank support
 
-=== Installation
+## Installation
 
-[source,julia]
-----
+```julia
 using Pkg
 Pkg.add("Cliodynamics")
-----
+```
 
-=== Quick Start
+## Quick Start
 
-[source,julia]
-----
+```julia
 using Cliodynamics
 using DataFrames
 
@@ -53,15 +51,15 @@ data = DataFrame(
 )
 eoi = elite_overproduction_index(data)
 println("Final EOI: ", round(eoi.eoi[end], digits=3))
-----
+```
 
-See the link:@ref[Tutorial] for a comprehensive walkthrough.
+See the [Tutorial](@ref) for a comprehensive walkthrough.
 
-=== References
+## References
 
-* Turchin, P. (2003). _Historical Dynamics: Why States Rise and Fall_.
+- Turchin, P. (2003). _Historical Dynamics: Why States Rise and Fall_.
 Princeton University Press.
-* Turchin, P. (2016). _Ages of Discord_. Beresta Books.
-* Turchin, P. & Nefedov, S. A. (2009). _Secular Cycles_. Princeton
+- Turchin, P. (2016). _Ages of Discord_. Beresta Books.
+- Turchin, P. & Nefedov, S. A. (2009). _Secular Cycles_. Princeton
 University Press.
-* Turchin, P. (2023). _End Times_. Penguin Press.
+- Turchin, P. (2023). _End Times_. Penguin Press.
