@@ -3,7 +3,7 @@
 # hyperpolymath/proven-cicd-and-workflows docs/PROVEN-ADOPTION.adoc.
 #
 # Detected: julia (Project.toml, src/, ext/, test/, benches/), zig (ffi/zig),
-# idris2 (src/abi/*.idr), node (package.json), shell (setup.sh). Only zig has a
+# idris2 (src/abi/Abi/*.idr), node (package.json), shell (setup.sh). Only zig has a
 # runner in release 0.1, and its FFI does not compile today, so each language is
 # accounted for below rather than passed. No justfile recipe or tests/<category>.sh
 # exists, so nothing is inherited by convention.
@@ -14,7 +14,7 @@ schema = "proven/manifest/v1"
 reason = "the umbrella cannot provision julia in release 0.1. A real suite exists: test/runtests.jl (plus test/e2e_test.jl, test/property_test.jl) and benches/benchmarks.jl, run by .github/workflows/CI.yml via Pkg.test(). It is not exercised by proven until a julia runner lands."
 
 [languages.ignore.idris2]
-reason = "src/abi/{Types,Layout,Foreign}.idr are the ABI definitions; there is no .ipkg and no check that builds them today, and the umbrella cannot provision idris2 in release 0.1"
+reason = "src/abi/Abi/{Types,Layout,Foreign}.idr are the ABI definitions, with the package file src/abi/abi.ipkg; no recipe or workflow builds them today, and the umbrella cannot provision idris2 in release 0.1"
 
 [languages.ignore.node]
 reason = "package.json only declares prettier as a devDependency (formatting tooling); there is no JavaScript source and no test, build, smoke or p2p script for the umbrella to run"
