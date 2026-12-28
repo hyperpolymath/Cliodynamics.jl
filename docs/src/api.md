@@ -1,30 +1,27 @@
-== API Reference
+# API Reference
 
-=== Types
+## Types
 
-[source,@docs]
-----
+```@docs
 MalthusianParams
 DemographicStructuralParams
 StateCapacityParams
 SecularCyclePhase
 InstabilityEvent
-----
+```
 
-=== Models
+## Models
 
-[source,@docs]
-----
+```@docs
 malthusian_model
 demographic_structural_model
 state_capacity_model
 collective_action_problem
-----
+```
 
-=== Indicators
+## Indicators
 
-[source,@docs]
-----
+```@docs
 elite_overproduction_index
 political_stress_indicator
 instability_probability
@@ -33,47 +30,42 @@ crisis_threshold
 instability_events
 population_pressure
 carrying_capacity_estimate
-----
+```
 
-=== Secular Cycles
+## Secular Cycles
 
-[source,@docs]
-----
+```@docs
 secular_cycle_analysis
 detect_cycle_phases
-----
+```
 
-=== Model Fitting
+## Model Fitting
 
-[source,@docs]
-----
+```@docs
 fit_malthusian
 fit_demographic_structural
 estimate_parameters
-----
+```
 
-=== Data Integration
+## Data Integration
 
-[source,@docs]
-----
+```@docs
 load_seshat_csv
 prepare_seshat_data
-----
+```
 
-=== Utilities
+## Utilities
 
-[source,@docs]
-----
+```@docs
 moving_average
 detrend
 normalize_timeseries
-----
+```
 
-=== Spatial Models
+## Spatial Models
 
-[source,@docs]
-----
+```@docs
 spatial_instability_diffusion
 territorial_competition_model
 frontier_formation_index
-----
+```

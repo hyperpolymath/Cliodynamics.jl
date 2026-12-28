@@ -171,7 +171,7 @@ stability indicators, cycle analysis, model fitting (`fit_malthusian`,
 | Zig FFI structural stub — not yet operative.
 
 | `Project.toml`
-| Name `Cliodynamics`, v1.0.0, MPL-2.0; core deps: `DifferentialEquations`,
+| Name `Cliodynamics`, v1.0.1, MPL-2.0; core deps: `OrdinaryDiffEqTsit5`,
   `Statistics`, `LinearAlgebra`, `Optim`, `DataFrames`; weak deps (extensions):
   `RecipesBase`, `Turing`, `Distributions`, `MCMCChains`.
 

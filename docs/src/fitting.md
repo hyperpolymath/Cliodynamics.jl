@@ -1,37 +1,33 @@
-== Model Fitting
+# Model Fitting
 
-=== Malthusian Fitting
+## Malthusian Fitting
 
 Recover growth rate and carrying capacity from observed population data:
 
-[source,@docs]
-----
+```@docs
 fit_malthusian
-----
+```
 
-=== Demographic-Structural Fitting
+## Demographic-Structural Fitting
 
 Fit the full DST model to historical time series with population, elite,
 and state capacity data:
 
-[source,@docs]
-----
+```@docs
 fit_demographic_structural
-----
+```
 
-=== Generic Parameter Estimation
+## Generic Parameter Estimation
 
 Fit arbitrary models with bootstrap confidence intervals:
 
-[source,@docs]
-----
+```@docs
 estimate_parameters
-----
+```
 
-==== Example
+### Example
 
-[source,julia]
-----
+```julia
 using Cliodynamics
 
 # Define a custom growth model
@@ -46,4 +42,4 @@ result = estimate_parameters(model_fn, observed, years, [80.0, 0.01], n_bootstra
 
 println("A = $(round(result.params[1], digits=1)) [$(round(result.ci_lower[1], digits=1)), $(round(result.ci_upper[1], digits=1))]")
 println("r = $(round(result.params[2], digits=5)) [$(round(result.ci_lower[2], digits=5)), $(round(result.ci_upper[2], digits=5))]")
-----
+```
